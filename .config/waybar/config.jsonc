@@ -21,6 +21,10 @@
     "battery",
     "network#wifi",
     "custom/swaync",
+    
+    "pulseaudio#source",
+    "custom/settings",
+    "custom/power",
     "custom/flare-r"
   ],
 
@@ -92,5 +96,25 @@
     "format": "󰂚",
     "tooltip": false,
     "on-click": "swaync-client -t -sw"
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip-format": "Power Menu",
+    "on-click": "~/.config/hypr/scripts/powermenu.sh"
+  },
+
+  "pulseaudio#source": {
+    "format": "{format_source}",
+    "format-source": " {volume}%",
+    "format-source-muted": "",
+    "on-click": "pavucontrol -t 4",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "tooltip-format": "Mic Settings (Left-click: panel, Right-click: mute)"
+  },
+  "custom/settings": {
+    "format": "",
+    "tooltip-format": "System Settings (Bluetooth, Printers, Displays, etc.)",
+    "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
   }
 }

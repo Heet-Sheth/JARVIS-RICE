@@ -46,3 +46,24 @@ window#waybar {
 #temperature.critical {
   color: #ff4d4d;
 }
+
+#pulseaudio.source,
+#custom-settings,
+#custom-power {
+  background-color: rgba(10, 14, 22, 0.88);
+  color: #e6f7ff;
+  border-bottom: 2px solid #00e5ff;
+  padding: 0 10px;
+  margin: 0;
+}
+
+#custom-power {
+  color: #ff6b6b;
+  padding-right: 12px;
+}
+
+#pulseaudio.source:hover,
+#custom-settings:hover,
+#custom-power:hover {
+  color: #00e5ff;
+}
