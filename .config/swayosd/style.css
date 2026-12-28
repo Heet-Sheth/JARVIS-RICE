@@ -1,0 +1,43 @@
+window#osd {
+  background-color: rgba(8, 14, 24, 0.85);
+  border: 1.5px solid #00d4ff;
+  border-radius: 14px;
+  padding: 6px 12px;
+}
+
+window#osd #container {
+  margin: 8px;
+}
+
+window#osd image,
+window#osd label {
+  color: #e6f7ff;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.5;
+}
+
+window#osd progressbar {
+  min-height: 8px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: rgba(230, 247, 255, 0.18);
+}
+
+window#osd progress {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: #00d4ff;
+}

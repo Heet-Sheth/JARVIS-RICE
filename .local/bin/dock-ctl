@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+CONFIG="$HOME/.config/waybar/dock-config.jsonc"
+STYLE="$HOME/.config/waybar/dock-style.css"
+
+reload_dock() {
+  pkill -f "dock-config.jsonc" 2>/dev/null || true
+  sleep 0.2
+  hyprctl dispatch exec "waybar -c $CONFIG -s $STYLE" >/dev/null
+}
+
+case "$1" in
+  add)
+    # Usage: dock-ctl add <id> <icon> <label> <command>
+    ID="custom/dock-$2"
+    ICON="$3"
+    LABEL="$4"
+    CMD="$5"
+    if [ -z "$CMD" ]; then
+      echo "Usage: dock-ctl add <id> <icon> <label> <command>"
+      exit 1
+    fi
+    python3 - "$CONFIG" "$ID" "$ICON" "$LABEL" "$CMD" << 'PY'
+import sys, json, re
+path, mod, icon, label, cmd = sys.argv[1:]
+with open(path) as f:
+    text = f.read()
+if f'"{mod}"' in text:
+    print(f"{mod} already exists.")
+    sys.exit(0)
+text = text.replace('"custom/dflare-r"', f'"{mod}",\n    "custom/dflare-r"', 1)
+block = f',\n  "{mod}": {{\n    "format": "{icon}",\n    "tooltip-format": "{label}",\n    "on-click": "{cmd}"\n  }}'
+idx = text.rfind('}')
+text = text[:idx].rstrip() + block + "\n}\n"
+with open(path, "w") as f:
+    f.write(text)
+PY
+    CSS_ID="#custom-dock-$2"
+    if ! grep -q "$CSS_ID" "$STYLE"; then
+      cat << CSS >> "$STYLE"
+
+$CSS_ID {
+  background-color: rgba(8, 14, 24, 0.78);
+  border-top: 1.2px solid #00d4ff;
+  padding: 0 14px;
+  transition: all 0.18s ease-out;
+}
+$CSS_ID:hover {
+  color: #00d4ff;
+  font-size: 24px;
+  padding: 0 18px;
+}
+CSS
+    fi
+    reload_dock
+    echo "Added $2 ($LABEL) to bottom dock."
+    ;;
+  remove)
+    ID="custom/dock-$2"
+    python3 - "$CONFIG" "$ID" << 'PY'
+import sys, re
+path, mod = sys.argv[1:]
+with open(path) as f:
+    text = f.read()
+text = re.sub(rf'\s*"{re.escape(mod)}",?', '', text)
+with open(path, "w") as f:
+    f.write(text)
+PY
+    reload_dock
+    echo "Removed $2 from bottom dock."
+    ;;
+  list)
+    grep -o '"custom/dock-[^"]*"' "$CONFIG" | sed 's/"custom\/dock-//;s/"//' | sort -u
+    ;;
+  *)
+    echo "Usage:"
+    echo "  dock-ctl list"
+    echo "  dock-ctl add <id> <nerd-icon> <label> <command>"
+    echo "  dock-ctl remove <id>"
+    ;;
+esac
