@@ -1,0 +1,1 @@
+SUBSYSTEM=="leds", KERNEL=="hda::micmute", ACTION=="add", RUN+="/bin/chmod 0666 /sys/class/leds/hda::micmute/brightness"
