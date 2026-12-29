@@ -1,120 +1,122 @@
 {
-  "layer": "top",
-  "position": "top",
-  "height": 32,
-  "spacing": 0,
-  "modules-left": [
-    "custom/flare-l",
-    "cpu",
-    "memory",
-    "network#speed",
-    "temperature",
-    "custom/flare-r"
-  ],
-  "modules-center": [
-    "custom/flare-l",
-    "clock",
-    "custom/flare-r"
-  ],
-  "modules-right": [
-    "custom/flare-l",
-    "battery",
-    "network#wifi",
-    "custom/swaync",
-    
-    "pulseaudio#source",
-    "custom/settings",
-    "custom/power",
-    "custom/flare-r"
-  ],
-
-  "custom/flare-l": { "format": " ", "tooltip": false },
-  "custom/flare-r": { "format": " ", "tooltip": false },
-
-  "cpu": {
-    "interval": 2,
-    "format": " {usage}%",
-    "tooltip": true,
-    "tooltip-format": "CPU Load: {load}\nUsage: {usage}%",
-    "on-click": "ptyxis -- bash -c 'top -o %CPU'"
-  },
-
-  "memory": {
-    "interval": 2,
-    "format": "󰍛 {percentage}%",
-    "tooltip": true,
-    "tooltip-format": "RAM: {used:0.2f}G / {total:0.2f}G\nSwap: {swapUsed:0.2f}G / {swapTotal:0.2f}G",
-    "on-click": "ptyxis -- bash -c 'top -o %MEM'"
-  },
-
-  "network#speed": {
-    "interval": 2,
-    "format-wifi": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
-    "format-ethernet": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
-    "format-disconnected": "↓0B ↑0B",
-    "tooltip-format": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
-    "on-click": "ptyxis -- bash -c 'ss -tulnp; echo; read -p \"Press Enter to close\"'"
-  },
-
-  "temperature": {
-    "interval": 2,
-    "format": " {temperatureC}°C",
-    "critical-threshold": 80,
-    "tooltip-format": "CPU Temp: {temperatureC}°C ({temperatureF}°F)",
-    "on-click": "ptyxis -- bash -c 'watch -n 1 sensors'"
-  },
-
-  "clock": {
-    "format": "{:%a %d %b  %H:%M}",
-    "on-click": "gnome-calendar",
-    "tooltip-format": "<big>{:%B %Y}</big>\n<tt>{calendar}</tt>",
-    "calendar": {
-      "mode": "month",
-      "format": {
-        "today": "<span color='#00d4ff'><b>{}</b></span>"
-      }
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 0,
+    "modules-left": [
+        "custom/flare-l",
+        "cpu",
+        "memory",
+        "network#speed",
+        "temperature",
+        "custom/flare-r"
+    ],
+    "modules-center": [
+        "custom/flare-l",
+        "clock",
+        "custom/flare-r"
+    ],
+    "modules-right": [
+        "custom/flare-l",
+        "battery",
+        "network#wifi",
+        "custom/swaync",
+        "pulseaudio#source",
+        "custom/settings",
+        "custom/power",
+        "custom/flare-r"
+    ],
+    "custom/flare-l": {
+        "format": " ",
+        "tooltip": false
+    },
+    "custom/flare-r": {
+        "format": " ",
+        "tooltip": false
+    },
+    "cpu": {
+        "interval": 2,
+        "format": "\uf4bc {usage}%",
+        "tooltip": true,
+        "tooltip-format": "CPU Load: {load}\nUsage: {usage}%",
+        "on-click": "ptyxis -- bash -c 'top -o %CPU'"
+    },
+    "memory": {
+        "interval": 2,
+        "format": "\udb80\udf5b {percentage}%",
+        "tooltip": true,
+        "tooltip-format": "RAM: {used:0.2f}G / {total:0.2f}G\nSwap: {swapUsed:0.2f}G / {swapTotal:0.2f}G",
+        "on-click": "ptyxis -- bash -c 'top -o %MEM'"
+    },
+    "network#speed": {
+        "interval": 2,
+        "format-wifi": "\u2193{bandwidthDownBytes} \u2191{bandwidthUpBytes}",
+        "format-ethernet": "\u2193{bandwidthDownBytes} \u2191{bandwidthUpBytes}",
+        "format-disconnected": "\u21930B \u21910B",
+        "tooltip-format": "Interface: {ifname}\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+        "on-click": "ptyxis -- bash -c 'ss -tulnp; echo; read -p \"Press Enter to close\"'"
+    },
+    "temperature": {
+        "interval": 2,
+        "format": "\uf2c9 {temperatureC}\u00b0C",
+        "critical-threshold": 80,
+        "tooltip-format": "CPU Temp: {temperatureC}\u00b0C ({temperatureF}\u00b0F)",
+        "on-click": "ptyxis -- bash -c 'watch -n 1 sensors'"
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "on-click": "gnome-calendar",
+        "tooltip-format": "<big>{:%B %Y}</big>\n<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "today": "<span color='#00d4ff'><b>{}</b></span>"
+            }
+        }
+    },
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-icons": [
+            "\udb80\udc7a",
+            "\udb80\udc7c",
+            "\udb80\udc7e",
+            "\udb80\udc80",
+            "\udb80\udc79"
+        ],
+        "tooltip-format": "{timeTo}\nPower: {power:.1f}W",
+        "on-click": "bash -c 'cur=$(powerprofilesctl get); if [ \"$cur\" = \"power-saver\" ]; then powerprofilesctl set balanced; elif [ \"$cur\" = \"balanced\" ]; then powerprofilesctl set performance; else powerprofilesctl set power-saver; fi; notify-send \"Battery & Power\" \"Profile: $(powerprofilesctl get)\nLevel: $(cat /sys/class/power_supply/BAT*/capacity)%\"'"
+    },
+    "network#wifi": {
+        "format-wifi": "\uf1eb",
+        "format-ethernet": "\udb80\ude00",
+        "format-disconnected": "\udb81\uddaa",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}\nLeft-click: Toggle Wi-Fi\nRight-click: Networks & Settings",
+        "tooltip-format-disconnected": "Wi-Fi Off / Disconnected\nLeft-click: Toggle Wi-Fi\nRight-click: Networks & Settings",
+        "on-click": "/home/heet/.config/waybar/scripts/wifi-toggle.sh",
+        "on-click-right": "/home/heet/.config/waybar/scripts/wifi-menu.sh",
+        "format-disabled": "\udb81\uddaa"
+    },
+    "custom/swaync": {
+        "format": "\udb80\udc9a",
+        "tooltip": false,
+        "on-click": "swaync-client -t -sw"
+    },
+    "custom/power": {
+        "format": "\u23fb",
+        "tooltip-format": "Power Menu",
+        "on-click": "~/.config/hypr/scripts/powermenu.sh"
+    },
+    "pulseaudio#source": {
+        "format": "{format_source}",
+        "format-source": "\uf130 {volume}%",
+        "format-source-muted": "\uf131",
+        "on-click": "pavucontrol -t 4",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "tooltip-format": "Mic Settings (Left-click: panel, Right-click: mute)"
+    },
+    "custom/settings": {
+        "format": "\uf013",
+        "tooltip-format": "System Settings (Bluetooth, Printers, Displays, etc.)",
+        "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
     }
-  },
-
-  "battery": {
-    "format": "{icon} {capacity}%",
-    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
-    "tooltip-format": "{timeTo}\nPower: {power:.1f}W",
-    "on-click": "bash -c 'cur=$(powerprofilesctl get); if [ \"$cur\" = \"power-saver\" ]; then powerprofilesctl set balanced; elif [ \"$cur\" = \"balanced\" ]; then powerprofilesctl set performance; else powerprofilesctl set power-saver; fi; notify-send \"Battery & Power\" \"Profile: $(powerprofilesctl get)\nLevel: $(cat /sys/class/power_supply/BAT*/capacity)%\"'"
-  },
-
-  "network#wifi": {
-    "format-wifi": "",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰖪",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}",
-    "tooltip-format-disconnected": "Disconnected",
-    "on-click": "nm-connection-editor"
-  },
-
-  "custom/swaync": {
-    "format": "󰂚",
-    "tooltip": false,
-    "on-click": "swaync-client -t -sw"
-  },
-
-  "custom/power": {
-    "format": "⏻",
-    "tooltip-format": "Power Menu",
-    "on-click": "~/.config/hypr/scripts/powermenu.sh"
-  },
-
-  "pulseaudio#source": {
-    "format": "{format_source}",
-    "format-source": " {volume}%",
-    "format-source-muted": "",
-    "on-click": "pavucontrol -t 4",
-    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-    "tooltip-format": "Mic Settings (Left-click: panel, Right-click: mute)"
-  },
-  "custom/settings": {
-    "format": "",
-    "tooltip-format": "System Settings (Bluetooth, Printers, Displays, etc.)",
-    "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
-  }
 }
